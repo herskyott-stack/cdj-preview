@@ -569,16 +569,16 @@ var PARTS=[
 PARTS.forEach(function(p){p.src=p.rear?[0,0,234,46]:p.r;p.x=0;p.R=[0,0,0,0];p.H=[0,0,0,0];p.X=[0,0,0,0];});
 var JC=[216.5,206,31,16];                          /* jog centre display (crop px, ellipse radii) */
 var FQ=[52,58,380,58,424,330,14,330];             /* top-panel footprint quad (crop px): BL order TL,TR,BR,BL */
-/* the exploded stack, top → bottom — representative internals, names only, no figures */
+/* the exploded stack, top → bottom — the layers carry Jake's DJ SECTIONS (Dec 6): when it opens up, the callouts are his beatmasterdj.ca sections, not CDJ hardware facts. The machine layers/drawings stay; the labels are the sections. */
 var LAY=[
- {k:'top',ref:'01',n:'TOP PANEL',sub:'TOUCHSCREEN · HOT CUES · CONTROLS',ss:'SCREEN · CUES'},
- {k:'disp',ref:'09',n:'DISPLAY BOARD',sub:'DRIVER CHIP · FLEX · KEY BOARDS',ss:'DRIVER · FLEX'},
- {k:'pcb',ref:'10',n:'MAIN PCB',sub:'CHIPS · HEATSINK · CONNECTORS',ss:'CHIPS · HEATSINK'},
- {k:'rib',ref:'11',n:'RIBBON CABLES',sub:'FLAT FLEX LINKS',ss:'FLAT FLEX'},
- {k:'jogm',ref:'12',n:'JOG MECHANISM',sub:'PLATTER · SPINDLE · MOTOR',ss:'PLATTER · MOTOR'},
- {k:'psu',ref:'13',n:'POWER SUPPLY',sub:'AC INLET · CAPS · HEATSINK',ss:'CAPS · HEATSINK'},
- {k:'shield',ref:'14',n:'SHIELDING',sub:'STEEL COVER · VENTS',ss:'STEEL · VENTS'},
- {k:'base',ref:'15',n:'BOTTOM CASE',sub:'CHASSIS · REAR I/O · FEET',ss:'CHASSIS · FEET'}];
+ {k:'top',ref:'01',n:'THE PROOF',sub:'500+ EVENTS · 15+ YEARS · INSURED & BACKED UP · 24-HR RESPONSE',ss:'500+ EVENTS'},
+ {k:'disp',ref:'09',n:'WATCH',sub:'BOOTH VIDEOS — THE DANCE FLOOR DOESN\'T LIE',ss:'BOOTH VIDEOS'},
+ {k:'pcb',ref:'10',n:'THE PACKAGES',sub:'ESSENTIAL $1,800 · CLASSIC $2,500 · PREMIUM $3,500 · ULTIMATE $5,000',ss:'$1,800 – $5,000'},
+ {k:'rib',ref:'11',n:'THE SERVICES',sub:'WEDDINGS · CORPORATE · SCHOOL · PRIVATE · EDM · KARAOKE · AV · MENTORSHIP',ss:'8 SERVICES'},
+ {k:'jogm',ref:'12',n:'OUR WORK',sub:'REAL EVENTS · REAL DANCE FLOORS',ss:'REAL EVENTS'},
+ {k:'psu',ref:'13',n:'ADD-ONS',sub:'COLD SPARKLERS · DRY ICE — ENHANCE YOUR NIGHT',ss:'SPARKLERS · DRY ICE'},
+ {k:'shield',ref:'14',n:'GOOGLE REVIEWS',sub:'5.0 ON GOOGLE — READ THEM IN FULL',ss:'5.0 ★ GOOGLE'},
+ {k:'base',ref:'15',n:'BOOK HIM',sub:'CHECK YOUR DATE · FIRST15 · RETURN20 · 613-837-4488',ss:'CHECK YOUR DATE'}];
 LAY.forEach(function(L){L.Q=new Float32Array(8);L.R=[0,0,0,0];L.e=0;L.pp=0;L.lx=0;L.ly=0;});
 
 /* ---------- items: everything the line pool can land on is a quad (TL,TR,BR,BL) ---------- */
@@ -1259,7 +1259,7 @@ function drawC(now,g,F){
   LEAD.forEach(drawPlate);
   /* exploded stack: callouts outside the stack + an honest tag */
   drawLayLabels();
-  if(K.e>0.85){var ke=sstep(0.85,1,K.e);tagBox(PORT||W<900?'EXPLODED VIEW · INTERNALS REPRESENTATIVE':'CDJ-3000 · EXPLODED VIEW · INTERNALS REPRESENTATIVE',PR[0]+8,PR[1]+6,ke);
+  if(K.e>0.85){var ke=sstep(0.85,1,K.e);tagBox(PORT||W<900?'EXPLODED VIEW · HIS DJ SECTIONS':'CDJ-3000 · EXPLODED VIEW · HIS DJ SECTIONS',PR[0]+8,PR[1]+6,ke);
     var hk3=ke*(g<T.eC+0.01?1:0);
     if(PORT||W<900)tagBox('TAP IT: CLOSE ▴ · SCROLL: DJ PARTS ▾',PR[0]+8,PR[1]+28,hk3);
     else{var lr=null;LAY.forEach(function(L){if(L.side>0)lr=L;});if(lr){var ty=lr.ly+lr.lh+10;tagBox('TAP THE STACK TO CLOSE IT ▴',lr.lx-5,ty,hk3);tagBox('SCROLL ON: THE DJ PARTS ▾',lr.lx-5,ty+24,hk3);}}}
